@@ -203,7 +203,33 @@ html[data-theme="light"] .lang i{background:#fff;box-shadow:inset 0 1.5px 0 #FFF
 }
 .lang button[aria-pressed="true"]{color:var(--ink)}
 
-.hero{padding:7rem 0 4rem}
+.hero{position:relative;overflow:hidden;padding:7rem 0 4rem}
+.hero-traces{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:0;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 62%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 62%,transparent 100%);
+  -webkit-mask-composite:source-in;
+  mask-composite:intersect;
+}
+.hero>.page-shell{position:relative;z-index:1}
+.hero-traces .trace{fill:none;stroke:rgba(255,255,255,.065);stroke-width:1;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.hero-traces .pulse{stroke:rgba(255,255,255,.42);stroke-dasharray:10 110;stroke-dashoffset:12;animation:fiber-run linear infinite}
+.hero-traces .pulse-a{animation-duration:4.8s;animation-delay:0s}
+.hero-traces .pulse-b{animation-duration:5.6s;animation-delay:1.6s}
+.hero-traces .pulse-c{animation-duration:6.4s;animation-delay:3.2s}
+.hero-traces .pulse-d{animation-duration:7s;animation-delay:.8s}
+.hero-traces .pulse-e{animation-duration:7.4s;animation-delay:2.4s}
+.hero-traces .pulse-f{animation-duration:5.2s;animation-delay:4s}
+.hero-traces .node{fill:rgba(255,255,255,.2)}
+html[data-theme="light"] .hero-traces .trace{stroke:rgba(15,23,42,.075)}
+html[data-theme="light"] .hero-traces .pulse{stroke:rgba(15,23,42,.28)}
+html[data-theme="light"] .hero-traces .node{fill:rgba(15,23,42,.2)}
+@keyframes fiber-run{from{stroke-dashoffset:12}to{stroke-dashoffset:-110}}
 .hero h1{max-width:14em;font-size:clamp(48px,7vw,84px)}
 .hero h1 em,.chapter h2 em,.finale h2 em{display:block;font-style:italic;font-weight:600;padding-inline-end:.06em}
 .support h3 em{display:block;font-style:normal;font-weight:600}
@@ -513,11 +539,15 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
   .tools .header-download{display:none}
   .actions .btn{width:100%}
 }
+@media(max-width:639px){
+  .hero-traces .trace-wide{display:none}
+}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .fade.is-out{opacity:1;filter:none}
   .slab{transform:none}
+  .hero-traces .pulse{stroke:transparent}
 }
 </style>
 </head>
@@ -559,6 +589,26 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
 
   <main id="top">
     <section class="hero">
+      <svg class="hero-traces" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path class="trace" d="M48 24C48 180 156 240 72 520"/>
+        <path class="trace pulse pulse-a" pathLength="100" d="M48 24C48 180 156 240 72 520"/>
+        <path class="trace" d="M12 140C96 220 8 400 64 760"/>
+        <path class="trace pulse pulse-b" pathLength="100" d="M12 140C96 220 8 400 64 760"/>
+        <path class="trace trace-wide" d="M170 0C170 160 40 300 148 470"/>
+        <path class="trace trace-wide pulse pulse-c" pathLength="100" d="M170 0C170 160 40 300 148 470"/>
+        <path class="trace" d="M1392 36C1392 190 1284 260 1368 540"/>
+        <path class="trace pulse pulse-d" pathLength="100" d="M1392 36C1392 190 1284 260 1368 540"/>
+        <path class="trace trace-wide" d="M1428 160C1344 250 1432 430 1376 780"/>
+        <path class="trace trace-wide pulse pulse-e" pathLength="100" d="M1428 160C1344 250 1432 430 1376 780"/>
+        <path class="trace trace-wide" d="M1270 12C1270 180 1400 320 1292 500"/>
+        <path class="trace trace-wide pulse pulse-f" pathLength="100" d="M1270 12C1270 180 1400 320 1292 500"/>
+        <circle class="node" cx="72" cy="520" r="2"/>
+        <circle class="node" cx="64" cy="760" r="2"/>
+        <circle class="node trace-wide" cx="148" cy="470" r="2"/>
+        <circle class="node" cx="1368" cy="540" r="2"/>
+        <circle class="node trace-wide" cx="1376" cy="780" r="2"/>
+        <circle class="node trace-wide" cx="1292" cy="500" r="2"/>
+      </svg>
       <div class="page-shell">
         <h1 class="fade" data-ru-html="Сеть, как надо. <em>Без лишнего шума.</em>" data-en-html="The network, kept quiet. <em>Nothing in the way.</em>">Сеть, как надо. <em>Без лишнего шума.</em></h1>
         <p class="lede fade" data-ru="Windows 10/11 x64. Tauri и Rust. Ядра sing-box и xray." data-en="Windows 10/11 x64. Tauri and Rust. sing-box and xray cores.">Windows 10/11 x64. Tauri и Rust. Ядра sing-box и xray.</p>
@@ -1140,6 +1190,20 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
       else playSnow();
     });
     playSnow();
+  }
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var downloadBtn = q(".hero .btn-primary");
+    if (downloadBtn) {
+      function setPulseRate(rate){
+        qa(".hero-traces .pulse").forEach(function(path){
+          if (!path.getAnimations) return;
+          path.getAnimations().forEach(function(anim){ anim.playbackRate = rate; });
+        });
+      }
+      downloadBtn.addEventListener("mouseenter", function(){ setPulseRate(1.7); });
+      downloadBtn.addEventListener("mouseleave", function(){ setPulseRate(1); });
+    }
   }
 })();
 </script>
