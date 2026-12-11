@@ -78,7 +78,8 @@ h3 em,p,.lede,.kicker,.capsule em,header,footer,dt,.legal,.mode-note{font-style:
   opacity:.012;
 }
 html[data-theme="light"] .noise{opacity:.012}
-.page{position:relative;z-index:1;width:100%}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.page{position:relative;z-index:2;width:100%}
 .page-shell{width:100%;max-width:1120px;margin-inline:auto;padding-inline:clamp(20px,4vw,36px)}
 .fade{transition:opacity .16s ease,filter .16s ease}
 .fade.is-out{opacity:0;filter:blur(4px)}
@@ -248,8 +249,8 @@ html[data-theme="light"] .lang i{background:#fff;box-shadow:inset 0 1.5px 0 #FFF
   letter-spacing:.04em;
   font-variant-numeric:tabular-nums;
 }
-.chapter h2{margin-top:12px;font-size:clamp(40px,5.2vw,68px);max-width:16em}
-.chapter .copy p{margin-top:16px;color:var(--muted);max-width:34rem}
+.chapter h2{margin-top:12px;margin-bottom:clamp(28px,3.5vw,40px);font-size:clamp(40px,5.2vw,68px);max-width:16em}
+.chapter .copy p{margin-top:0;color:var(--muted);max-width:34rem}
 
 .switch{
   position:relative;
@@ -356,7 +357,7 @@ html[data-theme="light"] .chip.on,html[data-theme="light"] .chip:hover{color:#0F
   font-variant-numeric:tabular-nums;
 }
 
-.bands{display:grid;grid-template-columns:1.35fr .8fr;gap:18px;margin-top:28px}
+.bands{display:grid;grid-template-columns:1.35fr .8fr;gap:18px;margin-top:0}
 .band{
   padding:22px;
   border-radius:16px;
@@ -483,8 +484,8 @@ html[data-theme="light"] .themes button[aria-selected="true"]{color:#0F172A;back
 .q-list button[aria-current="true"]{color:var(--ink)}
 
 .finale{padding:72px 0 28px;border-top:1px solid var(--line)}
-.finale h2{max-width:14ch;font-size:clamp(40px,6vw,72px)}
-.finale p{margin-top:14px;color:var(--muted)}
+.finale h2{max-width:14ch;margin-bottom:clamp(28px,3.5vw,40px);font-size:clamp(40px,6vw,72px)}
+.finale p{margin-top:0;color:var(--muted)}
 .finale .btn{margin-top:26px}
 footer{padding:28px 0 48px;border-top:1px solid var(--line)}
 .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
@@ -521,6 +522,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
 </style>
 </head>
 <body>
+<canvas id="snow" aria-hidden="true"></canvas>
 <svg class="noise" aria-hidden="true">
   <filter id="grain">
     <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch"></feTurbulence>
@@ -563,11 +565,12 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
         <div class="actions">
           <a class="btn glass-pill btn-primary download-link" href="https://github.com/sphyxzrezarm/FluxTun/releases/latest/download/FluxTun-Setup.exe" download="FluxTun-Setup.exe" data-ru="Скачать для Windows" data-en="Download for Windows">Скачать для Windows</a>
           <a class="btn glass-pill" href="https://github.com/sphyxzrezarm/FluxTun" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn glass-pill" href="https://t.me/sphyx_dev" target="_blank" rel="noopener noreferrer">Telegram</a>
         </div>
         <dl class="facts">
           <div>
             <dt class="fade" data-ru="Цена" data-en="Price">Цена</dt>
-            <dd class="num">0 ₽</dd>
+            <dd class="num" data-ru="0&nbsp;₽" data-en="$0">0&nbsp;₽</dd>
           </div>
           <div>
             <dt class="fade" data-ru="Ядра" data-en="Cores">Ядра</dt>
@@ -604,10 +607,13 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
           </p>
           <svg class="route" viewBox="0 0 860 250" role="img">
             <title>Windows, FluxTun Core, VLESS Reality, XHTTP, Hysteria2, Internet, Direct</title>
-            <path class="wire main" d="M158 78 H214"></path>
-            <path class="wire main" d="M390 78 H452"></path>
-            <path class="wire main" d="M662 78 H724"></path>
-            <path class="wire side" d="M302 112 V188 H214"></path>
+            <g class="wires">
+              <path class="wire main" d="M158 78 H214"></path>
+              <path class="wire main" d="M390 78 H452"></path>
+              <path class="wire main" d="M662 78 H724"></path>
+              <path class="wire side" d="M302 116 V176"></path>
+            </g>
+            <g class="nodes">
             <rect x="16" y="46" width="142" height="64" rx="18"></rect>
             <rect x="214" y="40" width="176" height="76" rx="20"></rect>
             <rect x="452" y="28" width="210" height="100" rx="20"></rect>
@@ -621,6 +627,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
             <text x="557" y="106" text-anchor="middle" font-size="13">Hysteria2</text>
             <text class="fade" x="784" y="83" text-anchor="middle" font-size="15" data-ru="Интернет" data-en="Internet">Интернет</text>
             <text x="302" y="207" text-anchor="middle" font-size="15">Direct</text>
+            </g>
           </svg>
         </div>
       </div>
@@ -704,14 +711,14 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
         <div class="kicker">05 / <span class="fade" data-ru="Цена" data-en="Price">Цена</span></div>
         <h2 class="fade" data-ru-html="Бесплатно. <em>Без подвоха.</em>" data-en-html="Free. <em>No catch.</em>">Бесплатно. <em>Без подвоха.</em></h2>
         <div class="price">
-          <div class="receipt" aria-label="0 ₽">
-            <div class="row"><span class="fade" data-ru="sing-box и xray" data-en="sing-box and xray">sing-box и xray</span><b>0 ₽</b></div>
-            <div class="row"><span>System Proxy и TUN</span><b>0 ₽</b></div>
-            <div class="row"><span class="fade" data-ru="Мини-оверлей" data-en="Mini overlay">Мини-оверлей</span><b>0 ₽</b></div>
-            <div class="row"><span>Импорт и fluxtun://crypt/</span><b>0 ₽</b></div>
-            <div class="row"><span class="fade" data-ru="Автообновление" data-en="Auto-update">Автообновление</span><b>0 ₽</b></div>
+          <div class="receipt" aria-label="0&nbsp;₽">
+            <div class="row"><span class="fade" data-ru="sing-box и xray" data-en="sing-box and xray">sing-box и xray</span><b class="num" data-ru="0&nbsp;₽" data-en="$0">0&nbsp;₽</b></div>
+            <div class="row"><span>System Proxy и TUN</span><b class="num" data-ru="0&nbsp;₽" data-en="$0">0&nbsp;₽</b></div>
+            <div class="row"><span class="fade" data-ru="Мини-оверлей" data-en="Mini overlay">Мини-оверлей</span><b class="num" data-ru="0&nbsp;₽" data-en="$0">0&nbsp;₽</b></div>
+            <div class="row"><span>Импорт и fluxtun://crypt/</span><b class="num" data-ru="0&nbsp;₽" data-en="$0">0&nbsp;₽</b></div>
+            <div class="row"><span class="fade" data-ru="Автообновление" data-en="Auto-update">Автообновление</span><b class="num" data-ru="0&nbsp;₽" data-en="$0">0&nbsp;₽</b></div>
             <div class="row"><span class="fade" data-ru="Реклама" data-en="Ads">Реклама</span><b class="fade" data-ru="нет" data-en="none">нет</b></div>
-            <div class="row total"><span class="fade" data-ru="Итого" data-en="Total">Итого</span><b>0 ₽</b></div>
+            <div class="row total"><span class="fade" data-ru="Итого" data-en="Total">Итого</span><b class="num" data-ru="0&nbsp;₽" data-en="$0">0&nbsp;₽</b></div>
           </div>
           <div class="support">
             <h3 class="fade" data-ru-html="Поддержать. <em>Если хотите.</em>" data-en-html="Support it. <em>If you want.</em>">Поддержать. <em>Если хотите.</em></h3>
@@ -846,6 +853,8 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
       field.placeholder = next === "ru" ? field.dataset.ruPlaceholder : field.dataset.enPlaceholder;
     });
     q("#themeButton").setAttribute("aria-label", next === "ru" ? (root.dataset.theme === "dark" ? "Светлая тема" : "Тёмная тема") : (root.dataset.theme === "dark" ? "Light theme" : "Dark theme"));
+    var receipt = q(".receipt");
+    if (receipt) receipt.setAttribute("aria-label", next === "ru" ? "0\u00A0\u20BD" : "$0");
     q("#ruButton").setAttribute("aria-pressed", String(next === "ru"));
     q("#enButton").setAttribute("aria-pressed", String(next === "en"));
     paintImport();
@@ -1056,6 +1065,82 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
   document.querySelector('meta[name="theme-color"]').setAttribute("content", root.dataset.theme === "light" ? "#F5F5F7" : "#08080A");
   writeLang(lang);
   window.addEventListener("resize", moveLang);
+
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    var snow = q("#snow");
+    var ctx = snow.getContext("2d");
+    var flakes = [];
+    var snowWidth = 0;
+    var snowHeight = 0;
+    var snowFrame = 0;
+    var snowOn = false;
+    var flakeCount = 40;
+
+    function sizeSnow(){
+      var dpr = Math.min(window.devicePixelRatio || 1, 2);
+      snowWidth = window.innerWidth;
+      snowHeight = window.innerHeight;
+      snow.width = Math.floor(snowWidth * dpr);
+      snow.height = Math.floor(snowHeight * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function makeFlake(atTop){
+      return {
+        x: Math.random() * snowWidth,
+        y: atTop ? -6 : Math.random() * snowHeight,
+        r: 0.8 + Math.random() * 1.4,
+        speed: 0.2 + Math.random() * 0.45,
+        amp: 5 + Math.random() * 12,
+        freq: 0.003 + Math.random() * 0.005,
+        phase: Math.random() * Math.PI * 2,
+        shade: Math.random()
+      };
+    }
+
+    function drawSnow(){
+      if (!snowOn) return;
+      ctx.clearRect(0, 0, snowWidth, snowHeight);
+      var light = root.dataset.theme === "light";
+      for (var i = 0; i < flakes.length; i++) {
+        var flake = flakes[i];
+        flake.y += flake.speed;
+        flake.phase += flake.freq;
+        if (flake.y - flake.r > snowHeight) {
+          flake.y = -flake.r;
+          flake.x = Math.random() * snowWidth;
+        }
+        var x = flake.x + Math.sin(flake.phase) * flake.amp;
+        var alpha = light ? 0.16 + flake.shade * 0.12 : 0.14 + flake.shade * 0.18;
+        ctx.fillStyle = light ? "rgba(71,85,105," + alpha.toFixed(3) + ")" : "rgba(255,255,255," + alpha.toFixed(3) + ")";
+        ctx.beginPath();
+        ctx.arc(x, flake.y, flake.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      snowFrame = requestAnimationFrame(drawSnow);
+    }
+
+    function playSnow(){
+      if (snowOn || document.hidden) return;
+      snowOn = true;
+      snowFrame = requestAnimationFrame(drawSnow);
+    }
+
+    function pauseSnow(){
+      snowOn = false;
+      if (snowFrame) cancelAnimationFrame(snowFrame);
+      snowFrame = 0;
+    }
+
+    sizeSnow();
+    for (var i = 0; i < flakeCount; i++) flakes.push(makeFlake(false));
+    window.addEventListener("resize", sizeSnow);
+    document.addEventListener("visibilitychange", function(){
+      if (document.hidden) pauseSnow();
+      else playSnow();
+    });
+    playSnow();
+  }
 })();
 </script>
 </body>
