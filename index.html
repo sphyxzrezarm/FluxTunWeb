@@ -4,61 +4,69 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="FluxTun — бесплатный сетевой клиент для Windows 10/11. Tauri и Rust, ядра sing-box и xray.">
-<meta name="theme-color" content="#050507">
+<meta name="theme-color" content="#08080A">
 <title>FluxTun</title>
 <link rel="icon" type="image/png" href="https://raw.githubusercontent.com/sphyxzrezarm/FluxTun/main/screenshots/icon.png">
 <link rel="apple-touch-icon" href="https://raw.githubusercontent.com/sphyxzrezarm/FluxTun/main/screenshots/icon.png">
 <style>
 :root{
-  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Segoe UI",sans-serif;
+  --font:"SF Pro Display","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --ease:cubic-bezier(.22,1,.36,1);
-  --max:1120px;
-  --line:rgba(255,255,255,.08);
-  --bg:#050507;
-  --ink:#f5f5f7;
+  --line:rgba(255,255,255,.09);
+  --bg:#08080A;
+  --ink:#F5F5F7;
   --muted:rgba(245,245,247,.62);
   --faint:rgba(245,245,247,.42);
-  --glass:rgba(255,255,255,.06);
-  --glass-strong:rgba(255,255,255,.1);
-  --fill:#f5f5f7;
-  --fill-ink:#1d1d1f;
-  --paper:#121214;
-  --shadow:0 24px 60px rgba(0,0,0,.35);
+  --glass:rgba(255,255,255,.065);
+  --card:rgba(255,255,255,.035);
+  --card-line:rgba(255,255,255,.09);
+  --pill-bg:rgba(255,255,255,.065);
+  --pill-line:rgba(255,255,255,.16);
+  --pill-ink:#F8FAFC;
+  --pill-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(255,255,255,.05),0 8px 24px rgba(0,0,0,.45);
 }
 html[data-theme="light"]{
-  --line:rgba(0,0,0,.08);
-  --bg:#fbfbfd;
-  --ink:#1d1d1f;
-  --muted:rgba(29,29,31,.62);
-  --faint:rgba(29,29,31,.42);
-  --glass:rgba(255,255,255,.72);
-  --glass-strong:#fff;
-  --fill:#1d1d1f;
-  --fill-ink:#fbfbfd;
-  --paper:#fff;
-  --shadow:0 24px 50px rgba(0,0,0,.08);
+  --line:rgba(15,23,42,.08);
+  --bg:#F5F5F7;
+  --ink:#0F172A;
+  --muted:rgba(15,23,42,.62);
+  --faint:rgba(15,23,42,.42);
+  --glass:rgba(255,255,255,.65);
+  --card:rgba(255,255,255,.72);
+  --card-line:rgba(15,23,42,.1);
+  --pill-bg:rgba(255,255,255,.65);
+  --pill-line:rgba(15,23,42,.12);
+  --pill-ink:#0F172A;
+  --pill-shadow:inset 0 1.5px 0 #FFFFFF,0 8px 24px rgba(15,23,42,.08);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
+html{scroll-behavior:smooth;scroll-padding-top:88px;background:var(--bg);overflow-x:clip}
+body,main{display:block;width:100%;min-width:0;margin:0}
 body{
-  margin:0;
   min-width:320px;
   color:var(--ink);
-  background:var(--bg);
+  background-color:var(--bg);
+  background-image:radial-gradient(ellipse 70% 42% at 50% -8%,rgba(255,255,255,.065),transparent);
   font-family:var(--font);
   font-size:17px;
   line-height:1.45;
   letter-spacing:-.02em;
   -webkit-font-smoothing:antialiased;
   text-rendering:optimizeLegibility;
+  overflow-x:clip;
+}
+html[data-theme="light"] body{
+  background-color:#F5F5F7;
+  background-image:radial-gradient(ellipse 70% 42% at 50% -8%,rgba(255,255,255,.95),transparent);
 }
 img{max-width:100%;display:block}
 button,input,a{font:inherit;color:inherit}
 button{cursor:pointer}
 a{text-decoration:none}
 h1,h2,h3,p{margin:0}
-h1,h2,h3{font-weight:600;letter-spacing:-.035em;line-height:1.02}
-h1 em,h2 em,h3 em{font-style:italic;font-weight:500}
+h1,h2,h3{font-weight:600;letter-spacing:-.03em;line-height:1.05;font-style:normal}
+h1 em,h2 em{font-style:italic;font-weight:600}
+h3 em,p,.lede,.kicker,.capsule em,header,footer,dt,.legal,.mode-note{font-style:normal}
 .num{font-variant-numeric:tabular-nums}
 .noise{
   position:fixed;
@@ -67,56 +75,65 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:500}
   width:100%;
   height:100%;
   pointer-events:none;
-  opacity:.16;
+  opacity:.012;
 }
-html[data-theme="light"] .noise{display:none}
-.page{position:relative;z-index:1}
-.wrap{width:min(var(--max),calc(100% - 48px));margin:inline auto}
+html[data-theme="light"] .noise{opacity:.012}
+.page{position:relative;z-index:1;width:100%}
+.page-shell{width:100%;max-width:1120px;margin-inline:auto;padding-inline:clamp(20px,4vw,36px)}
 .fade{transition:opacity .16s ease,filter .16s ease}
 .fade.is-out{opacity:0;filter:blur(4px)}
 
-.btn{
-  --btn-fill:var(--glass-strong);
+.glass-pill,.btn{
   display:inline-flex;
   align-items:center;
   justify-content:center;
   gap:8px;
   min-height:48px;
   padding:0 22px;
-  border:1px solid transparent;
   border-radius:9999px;
-  background-image:
-    linear-gradient(var(--btn-fill),var(--btn-fill)),
-    linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.14) 46%,rgba(255,255,255,.04));
-  background-origin:padding-box,border-box;
-  background-clip:padding-box,border-box;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.42);
+  background:var(--pill-bg);
+  border:1px solid var(--pill-line);
+  box-shadow:var(--pill-shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  backdrop-filter:blur(22px) saturate(160%);
+  color:var(--pill-ink);
   font-size:15px;
   font-weight:600;
   letter-spacing:-.02em;
-  transition:transform .35s var(--ease),box-shadow .35s var(--ease);
+  font-style:normal;
+  transition:transform .22s var(--ease),background .22s ease,border-color .22s ease,box-shadow .22s ease;
 }
-.btn:hover{transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(0,0,0,.12)}
-.btn:active{transform:translateY(0) scale(.97)}
-.btn-primary{--btn-fill:var(--fill);color:var(--fill-ink)}
+.glass-pill:hover,.btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.115);border-color:rgba(255,255,255,.26)}
+.glass-pill:active,.btn:active{transform:scale(.96)}
+html[data-theme="light"] .glass-pill:hover,html[data-theme="light"] .btn:hover{background:rgba(255,255,255,.86);border-color:rgba(15,23,42,.18)}
+.btn-primary{
+  border-color:rgba(255,255,255,.28);
+  background:rgba(255,255,255,.11);
+  color:#F8FAFC;
+}
+.btn-primary:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.36)}
+html[data-theme="light"] .btn-primary{background:rgba(255,255,255,.88);border-color:rgba(15,23,42,.18);color:#0F172A}
+html[data-theme="light"] .btn-primary:hover{background:#fff;border-color:rgba(15,23,42,.22)}
 .btn-small{min-height:38px;padding:0 16px;font-size:14px}
 .icon-btn{
-  width:38px;
-  height:38px;
+  width:36px;
+  height:36px;
+  min-height:36px;
   display:grid;
   place-items:center;
   padding:0;
-  border:1px solid transparent;
   border-radius:9999px;
-  background-image:
-    linear-gradient(var(--glass),var(--glass)),
-    linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.06));
-  background-origin:padding-box,border-box;
-  background-clip:padding-box,border-box;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.35);
-  color:var(--ink);
+  background:var(--pill-bg);
+  border:1px solid var(--pill-line);
+  box-shadow:var(--pill-shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  backdrop-filter:blur(22px) saturate(160%);
+  color:var(--pill-ink);
 }
-.icon-btn svg{width:16px;height:16px}
+.icon-btn:hover{background:rgba(255,255,255,.115);border-color:rgba(255,255,255,.26)}
+html[data-theme="light"] .icon-btn:hover{background:rgba(255,255,255,.86);border-color:rgba(15,23,42,.18)}
+.icon-btn.glass-pill{width:36px;height:36px;min-height:36px;padding:0}
+.icon-btn svg{width:16px;height:16px;display:block;stroke:currentColor;fill:none}
 html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:none}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
@@ -134,10 +151,11 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
   align-items:center;
   gap:18px;
   min-height:64px;
+  min-width:0;
 }
 .brand{display:flex;align-items:center;gap:10px;font-weight:600;letter-spacing:-.035em}
 .brand img{width:28px;height:28px;border-radius:22%;object-fit:cover}
-.nav{display:flex;gap:4px;margin-inline:auto}
+.nav{display:flex;gap:4px;margin-inline:auto;min-width:0}
 .nav a{
   padding:8px 12px;
   border-radius:9999px;
@@ -151,14 +169,12 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
   position:relative;
   display:flex;
   padding:3px;
-  border:1px solid transparent;
   border-radius:9999px;
-  background-image:
-    linear-gradient(var(--glass),var(--glass)),
-    linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.06));
-  background-origin:padding-box,border-box;
-  background-clip:padding-box,border-box;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
+  background:var(--pill-bg);
+  border:1px solid var(--pill-line);
+  box-shadow:var(--pill-shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  backdrop-filter:blur(22px) saturate(160%);
 }
 .lang i{
   position:absolute;
@@ -167,10 +183,11 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
   bottom:3px;
   left:0;
   border-radius:9999px;
-  background:var(--glass-strong);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.45);
+  background:rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
   transition:transform .42s var(--ease),width .42s var(--ease);
 }
+html[data-theme="light"] .lang i{background:#fff;box-shadow:inset 0 1.5px 0 #FFFFFF,0 1px 2px rgba(15,23,42,.06)}
 .lang button{
   position:relative;
   z-index:1;
@@ -187,7 +204,8 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
 
 .hero{padding:7rem 0 4rem}
 .hero h1{max-width:14em;font-size:clamp(48px,7vw,84px)}
-.hero h1 em,.chapter h2 em,.finale h2 em,.support h3 em{display:block}
+.hero h1 em,.chapter h2 em,.finale h2 em{display:block;font-style:italic;font-weight:600;padding-inline-end:.06em}
+.support h3 em{display:block;font-style:normal;font-weight:600}
 .lede{
   max-width:38rem;
   margin-top:18px;
@@ -199,11 +217,13 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
   display:grid;
   grid-template-columns:repeat(4,1fr);
   margin-top:42px;
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
+  border-radius:16px;
+  background:var(--card);
+  border:1px solid var(--card-line);
+  overflow:hidden;
 }
-.facts div{padding:16px 8px 16px 0}
-.facts div+div{padding-left:18px;border-left:1px solid var(--line)}
+.facts div{padding:18px 20px}
+.facts div+div{border-left:1px solid var(--card-line)}
 .facts dt{color:var(--muted);font-size:13px;font-weight:560}
 .facts dd{
   margin:6px 0 0;
@@ -238,14 +258,12 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
   grid-template-columns:1fr 1fr;
   padding:4px;
   overflow:hidden;
-  border:1px solid transparent;
   border-radius:9999px;
-  background-image:
-    linear-gradient(var(--glass),var(--glass)),
-    linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.06));
-  background-origin:padding-box,border-box;
-  background-clip:padding-box,border-box;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.3);
+  background:var(--pill-bg);
+  border:1px solid var(--pill-line);
+  box-shadow:var(--pill-shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  backdrop-filter:blur(22px) saturate(160%);
 }
 .switch b{
   position:absolute;
@@ -255,10 +273,11 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
   width:calc(50% - 4px);
   height:calc(100% - 8px);
   border-radius:9999px;
-  background:var(--glass-strong);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.48);
+  background:rgba(255,255,255,.12);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
   transition:transform .52s var(--ease);
 }
+html[data-theme="light"] .switch b{background:#fff;box-shadow:inset 0 1.5px 0 #FFFFFF}
 .switch.is-tun b{transform:translateX(100%);transition-timing-function:cubic-bezier(.55,.08,.25,1)}
 .switch button{
   position:relative;
@@ -282,19 +301,31 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
 .stage-route[data-mode="tun"] .wire.main{stroke-width:2.2;opacity:1}
 @keyframes drift{to{stroke-dashoffset:-56}}
 
-.sandbox{display:flex;flex-direction:column;gap:12px;max-width:760px}
+.sandbox{
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  max-width:760px;
+  padding:16px;
+  border-radius:16px;
+  background:var(--card);
+  border:1px solid var(--card-line);
+}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{
   min-height:36px;
   padding:0 12px;
-  border:1px solid var(--line);
   border-radius:9999px;
-  background:transparent;
+  background:var(--pill-bg);
+  border:1px solid var(--pill-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
   color:var(--muted);
   font-size:13px;
   font-weight:600;
+  font-style:normal;
 }
-.chip.on,.chip:hover{color:var(--ink);background:var(--glass)}
+.chip.on,.chip:hover{color:var(--pill-ink);background:rgba(255,255,255,.11);border-color:rgba(255,255,255,.28)}
+html[data-theme="light"] .chip.on,html[data-theme="light"] .chip:hover{color:#0F172A;background:rgba(255,255,255,.88);border-color:rgba(15,23,42,.18)}
 .field{
   width:100%;
   min-height:52px;
@@ -308,8 +339,8 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
 .field:focus{border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
 .result{
   min-height:92px;
-  padding:16px 18px;
-  border-top:1px solid var(--line);
+  padding:16px 4px 4px;
+  border-top:1px solid var(--card-line);
 }
 .result strong{display:block;margin-bottom:6px;font-size:14px}
 .result p,.result code{color:var(--muted);font-size:14px}
@@ -328,10 +359,9 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
 .bands{display:grid;grid-template-columns:1.35fr .8fr;gap:18px;margin-top:28px}
 .band{
   padding:22px;
-  border:1px solid var(--line);
-  border-radius:28px;
-  background:var(--glass);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22);
+  border-radius:16px;
+  background:var(--card);
+  border:1px solid var(--card-line);
 }
 .band h3{font-size:22px}
 .band p{margin-top:8px;color:var(--muted);font-size:15px}
@@ -342,7 +372,7 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
   justify-content:space-between;
   gap:12px;
   padding:12px 0;
-  border-top:1px solid var(--line);
+  border-top:1px solid var(--card-line);
   font-variant-numeric:tabular-nums;
 }
 .hits li span{color:var(--faint);font-size:13px}
@@ -352,14 +382,12 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
   width:min(100%,280px);
   margin-top:22px;
   padding:14px 16px;
-  border:1px solid transparent;
-  border-radius:22px;
-  background-image:
-    linear-gradient(var(--glass-strong),var(--glass-strong)),
-    linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.08));
-  background-origin:padding-box,border-box;
-  background-clip:padding-box,border-box;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--shadow);
+  border-radius:16px;
+  background:var(--pill-bg);
+  border:1px solid var(--pill-line);
+  box-shadow:var(--pill-shadow);
+  -webkit-backdrop-filter:blur(22px) saturate(160%);
+  backdrop-filter:blur(22px) saturate(160%);
   animation:float 5.5s var(--ease) infinite;
 }
 .capsule b{display:block;font-size:13px;font-weight:600}
@@ -374,17 +402,20 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
 .themes button{
   min-height:40px;
   padding:0 16px;
-  border:1px solid var(--line);
   border-radius:9999px;
-  background:transparent;
+  background:var(--pill-bg);
+  border:1px solid var(--pill-line);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28);
   color:var(--muted);
   font-weight:600;
+  font-style:normal;
 }
-.themes button[aria-pressed="true"]{
-  color:var(--fill-ink);
-  background:var(--fill);
-  border-color:transparent;
+.themes button[aria-selected="true"]{
+  color:#F8FAFC;
+  background:rgba(255,255,255,.11);
+  border-color:rgba(255,255,255,.28);
 }
+html[data-theme="light"] .themes button[aria-selected="true"]{color:#0F172A;background:rgba(255,255,255,.88);border-color:rgba(15,23,42,.18)}
 .stand{perspective:1200px;width:100%}
 .slab{
   transform:rotateX(8deg) rotateY(-14deg);
@@ -392,7 +423,8 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
   transition:transform .45s var(--ease);
   border-radius:22px;
   background:var(--glass);
-  box-shadow:var(--shadow),inset 0 1px 0 rgba(255,255,255,.28);
+  border:1px solid var(--card-line);
+  box-shadow:0 24px 48px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.28);
 }
 .slab img{
   width:100%;
@@ -404,17 +436,17 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
 
 .price{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:start}
 .receipt{
-  padding:8px 8px 4px;
-  background:var(--paper);
-  border-radius:18px;
-  box-shadow:var(--shadow);
+  padding:6px;
+  border-radius:16px;
+  background:var(--card);
+  border:1px solid var(--card-line);
 }
 .receipt .row{
   display:flex;
   justify-content:space-between;
   gap:18px;
   padding:13px 14px;
-  border-bottom:1px solid var(--line);
+  border-bottom:1px solid var(--card-line);
   font-size:16px;
 }
 .receipt .row b{font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
@@ -427,18 +459,27 @@ html[data-theme="dark"] .icon-sun,html[data-theme="light"] .icon-moon{display:no
 .count{color:var(--faint);font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
 .q{display:none;margin-top:14px}
 .q.on{display:block}
-.q h3{font-size:clamp(28px,3.4vw,42px);max-width:18ch;letter-spacing:-.035em}
+.q h3{font-size:clamp(28px,3.4vw,42px);max-width:18ch;letter-spacing:-.03em;font-style:normal}
 .q p{margin-top:14px;color:var(--muted);max-width:38rem}
-.q-list{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.q-list{
+  display:flex;
+  flex-direction:column;
+  border-radius:16px;
+  background:var(--card);
+  border:1px solid var(--card-line);
+  overflow:hidden;
+}
 .q-list button{
-  padding:16px 0;
+  padding:16px 18px;
   border:0;
-  border-bottom:1px solid var(--line);
+  border-bottom:1px solid var(--card-line);
   background:transparent;
   text-align:left;
   color:var(--muted);
   font-size:16px;
+  font-style:normal;
 }
+.q-list button:last-child{border-bottom:0}
 .q-list button[aria-current="true"]{color:var(--ink)}
 
 .finale{padding:72px 0 28px;border-top:1px solid var(--line)}
@@ -462,13 +503,12 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
   .nav{order:3;width:100%;margin:0;overflow-x:auto}
   .split,.bands,.price,.faq{grid-template-columns:1fr}
   .facts{grid-template-columns:1fr 1fr}
-  .facts div:nth-child(odd){border-left:0;padding-left:0}
-  .facts div:nth-child(3),.facts div:nth-child(4){border-top:1px solid var(--line)}
+  .facts div:nth-child(odd){border-left:0}
+  .facts div:nth-child(3),.facts div:nth-child(4){border-top:1px solid var(--card-line)}
   .hero{padding-top:4.5rem}
   .chapter h2,.hero h1{max-width:none}
 }
 @media(max-width:560px){
-  .wrap{width:min(100% - 32px,var(--max))}
   .tools .header-download{display:none}
   .actions .btn{width:100%}
 }
@@ -489,7 +529,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
 </svg>
 <div class="page">
   <header class="top">
-    <div class="wrap bar">
+    <div class="page-shell bar">
       <a class="brand" href="#top">
         <img src="https://raw.githubusercontent.com/sphyxzrezarm/FluxTun/main/screenshots/icon.png" alt="" width="28" height="28">
         FluxTun
@@ -506,23 +546,23 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
           <button type="button" id="ruButton" aria-pressed="true">RU</button>
           <button type="button" id="enButton" aria-pressed="false">EN</button>
         </div>
-        <button class="icon-btn" id="themeButton" type="button" aria-label="Светлая тема">
+        <button class="icon-btn glass-pill" id="themeButton" type="button" aria-label="Светлая тема">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.8 4.8l1.6 1.6M17.6 17.6l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.8 19.2l1.6-1.6M17.6 6.4l1.6-1.6"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5z"/></svg>
         </button>
-        <a class="btn btn-primary btn-small header-download download-link" href="https://github.com/sphyxzrezarm/FluxTun/releases/latest/download/FluxTun-Setup.exe" download="FluxTun-Setup.exe" data-ru="Скачать" data-en="Download">Скачать</a>
+        <a class="btn glass-pill btn-small header-download download-link" href="https://github.com/sphyxzrezarm/FluxTun/releases/latest/download/FluxTun-Setup.exe" download="FluxTun-Setup.exe" data-ru="Скачать" data-en="Download">Скачать</a>
       </div>
     </div>
   </header>
 
   <main id="top">
     <section class="hero">
-      <div class="wrap">
+      <div class="page-shell">
         <h1 class="fade" data-ru-html="Сеть, как надо. <em>Без лишнего шума.</em>" data-en-html="The network, kept quiet. <em>Nothing in the way.</em>">Сеть, как надо. <em>Без лишнего шума.</em></h1>
         <p class="lede fade" data-ru="Windows 10/11 x64. Tauri и Rust. Ядра sing-box и xray." data-en="Windows 10/11 x64. Tauri and Rust. sing-box and xray cores.">Windows 10/11 x64. Tauri и Rust. Ядра sing-box и xray.</p>
         <div class="actions">
-          <a class="btn btn-primary download-link" href="https://github.com/sphyxzrezarm/FluxTun/releases/latest/download/FluxTun-Setup.exe" download="FluxTun-Setup.exe" data-ru="Скачать для Windows" data-en="Download for Windows">Скачать для Windows</a>
-          <a class="btn" href="https://github.com/sphyxzrezarm/FluxTun" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a class="btn glass-pill btn-primary download-link" href="https://github.com/sphyxzrezarm/FluxTun/releases/latest/download/FluxTun-Setup.exe" download="FluxTun-Setup.exe" data-ru="Скачать для Windows" data-en="Download for Windows">Скачать для Windows</a>
+          <a class="btn glass-pill" href="https://github.com/sphyxzrezarm/FluxTun" target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
         <dl class="facts">
           <div>
@@ -546,7 +586,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
     </section>
 
     <section class="chapter" id="routes">
-      <div class="wrap chapter-grid">
+      <div class="page-shell chapter-grid">
         <div class="copy">
           <div class="kicker">01 / <span class="fade" data-ru="Режимы" data-en="Modes">Режимы</span></div>
           <h2 class="fade" data-ru-html="Один клик. <em>Весь трафик или только нужное.</em>" data-en-html="One click. <em>All traffic, or only what you need.</em>">Один клик. <em>Весь трафик или только нужное.</em></h2>
@@ -587,7 +627,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
     </section>
 
     <section class="chapter" id="import">
-      <div class="wrap chapter-grid">
+      <div class="page-shell chapter-grid">
         <div class="copy">
           <div class="kicker">02 / <span class="fade" data-ru="Импорт" data-en="Import">Импорт</span></div>
           <h2 class="fade" data-ru-html="Вставил ссылку. <em>Остальное само.</em>" data-en-html="Paste a link. <em>The rest follows.</em>">Вставил ссылку. <em>Остальное само.</em></h2>
@@ -610,7 +650,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
     </section>
 
     <section class="chapter" id="quiet">
-      <div class="wrap">
+      <div class="page-shell">
         <div class="kicker">03 / <span class="fade" data-ru="Тишина" data-en="Quiet">Тишина</span></div>
         <h2 class="fade" data-ru-html="Без конфликтов. <em>И без лишнего шума.</em>" data-en-html="No conflicts. <em>And no extra noise.</em>">Без конфликтов. <em>И без лишнего шума.</em></h2>
         <div class="bands">
@@ -622,7 +662,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
               <li>GoodbyeDPI <span class="quiet-state" data-open-ru="найден" data-open-en="found" data-done-ru="закрыт" data-done-en="closed">найден</span></li>
               <li><span class="fade" data-ru="Другой клиент" data-en="Another client">Другой клиент</span> <span class="quiet-state" data-open-ru="найден" data-open-en="found" data-done-ru="закрыт" data-done-en="closed">найден</span></li>
             </ul>
-            <button class="btn btn-primary btn-small" id="quietButton" type="button" data-ru="Закрыть" data-en="Close" data-done-ru="Закрыто" data-done-en="Closed">Закрыть</button>
+            <button class="btn glass-pill btn-small" id="quietButton" type="button" data-ru="Закрыть" data-en="Close" data-done-ru="Закрыто" data-done-en="Closed">Закрыть</button>
           </div>
           <div class="band">
             <h3 class="fade" data-ru="Мини-оверлей" data-en="Mini overlay">Мини-оверлей</h3>
@@ -638,7 +678,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
     </section>
 
     <section class="chapter" id="themes">
-      <div class="wrap split">
+      <div class="page-shell split">
         <div class="copy">
           <div class="kicker">04 / <span class="fade" data-ru="Темы" data-en="Themes">Темы</span></div>
           <h2 class="fade" data-ru-html="Твой клиент. <em>Твои оттенки.</em>" data-en-html="Your client. <em>Your tones.</em>">Твой клиент. <em>Твои оттенки.</em></h2>
@@ -660,7 +700,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
     </section>
 
     <section class="chapter" id="price">
-      <div class="wrap">
+      <div class="page-shell">
         <div class="kicker">05 / <span class="fade" data-ru="Цена" data-en="Price">Цена</span></div>
         <h2 class="fade" data-ru-html="Бесплатно. <em>Без подвоха.</em>" data-en-html="Free. <em>No catch.</em>">Бесплатно. <em>Без подвоха.</em></h2>
         <div class="price">
@@ -676,14 +716,14 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
           <div class="support">
             <h3 class="fade" data-ru-html="Поддержать. <em>Если хотите.</em>" data-en-html="Support it. <em>If you want.</em>">Поддержать. <em>Если хотите.</em></h3>
             <p class="fade" data-ru="Проект остаётся бесплатным. Boosty просто помогает ему жить." data-en="The project stays free. Boosty just helps it continue.">Проект остаётся бесплатным. Boosty просто помогает ему жить.</p>
-            <a class="btn" href="https://boosty.to/sphyx" target="_blank" rel="noopener noreferrer">Boosty</a>
+            <a class="btn glass-pill" href="https://boosty.to/sphyx" target="_blank" rel="noopener noreferrer">Boosty</a>
           </div>
         </div>
       </div>
     </section>
 
     <section class="chapter" id="faq">
-      <div class="wrap faq">
+      <div class="page-shell faq">
         <div>
           <div class="kicker">06 / <span class="fade" data-ru="Вопросы" data-en="Questions">Вопросы</span></div>
           <h2 class="fade" data-ru-html="Коротко. <em>О главном.</em>" data-en-html="Briefly. <em>The point.</em>">Коротко. <em>О главном.</em></h2>
@@ -720,16 +760,16 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
     </section>
 
     <section class="finale">
-      <div class="wrap">
+      <div class="page-shell">
         <h2 class="fade" data-ru-html="Скачать. <em>И добавить свою ссылку.</em>" data-en-html="Download it. <em>Then add your link.</em>">Скачать. <em>И добавить свою ссылку.</em></h2>
         <p class="fade" data-ru="Windows 10/11 x64. Профили остаются на этом компьютере." data-en="Windows 10/11 x64. Profiles stay on this computer.">Windows 10/11 x64. Профили остаются на этом компьютере.</p>
-        <a class="btn btn-primary download-link" href="https://github.com/sphyxzrezarm/FluxTun/releases/latest/download/FluxTun-Setup.exe" download="FluxTun-Setup.exe" data-ru="Скачать для Windows" data-en="Download for Windows">Скачать для Windows</a>
+        <a class="btn glass-pill btn-primary download-link" href="https://github.com/sphyxzrezarm/FluxTun/releases/latest/download/FluxTun-Setup.exe" download="FluxTun-Setup.exe" data-ru="Скачать для Windows" data-en="Download for Windows">Скачать для Windows</a>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="wrap">
+    <div class="page-shell">
       <div class="foot">
         <a class="brand" href="#top">
           <img src="https://raw.githubusercontent.com/sphyxzrezarm/FluxTun/main/screenshots/icon.png" alt="" width="28" height="28">
@@ -829,7 +869,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
 
   q("#themeButton").addEventListener("click", function(){
     root.dataset.theme = root.dataset.theme === "light" ? "dark" : "light";
-    document.querySelector('meta[name="theme-color"]').setAttribute("content", root.dataset.theme === "light" ? "#FBFBFD" : "#050507");
+    document.querySelector('meta[name="theme-color"]').setAttribute("content", root.dataset.theme === "light" ? "#F5F5F7" : "#08080A");
     writeLang(lang);
     try { localStorage.setItem("fluxtun-site-theme", root.dataset.theme); } catch (error) {}
   });
@@ -1013,7 +1053,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
     if (savedLang === "en" || savedLang === "ru") lang = savedLang;
   } catch (error) {}
 
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", root.dataset.theme === "light" ? "#FBFBFD" : "#050507");
+  document.querySelector('meta[name="theme-color"]').setAttribute("content", root.dataset.theme === "light" ? "#F5F5F7" : "#08080A");
   writeLang(lang);
   window.addEventListener("resize", moveLang);
 })();
