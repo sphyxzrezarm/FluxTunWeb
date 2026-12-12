@@ -79,7 +79,36 @@ h3 em,p,.lede,.kicker,.capsule em,header,footer,dt,.legal,.mode-note{font-style:
 }
 html[data-theme="light"] .noise{opacity:.012}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
-.page{position:relative;z-index:2;width:100%}
+.page{position:relative;width:100%}
+.page-rails{
+  position:absolute;
+  inset:0;
+  width:100%;
+  pointer-events:none;
+  z-index:0;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 88px,#000 calc(100% - 96px),transparent 100%);
+  mask-image:linear-gradient(to bottom,transparent 0,#000 88px,#000 calc(100% - 96px),transparent 100%);
+}
+.page-rails svg{display:block;width:100%;height:100%}
+.rail-base,.rail-bridge,.rail-hot{fill:none;stroke:rgba(255,255,255,.08);stroke-width:1;stroke-linecap:round;stroke-linejoin:round}
+.rail-hot{opacity:0;stroke:rgba(255,255,255,.58);transition:opacity .35s ease,stroke .35s ease}
+.rail-chapter.is-hot .rail-hot{opacity:1;stroke:rgba(255,255,255,.58)}
+.rail-pulse{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-linecap:round;stroke-dasharray:36 900;animation:rail-fall linear infinite}
+.rail-pulse.t0{animation-duration:4.5s;animation-delay:0s}
+.rail-pulse.t1{animation-duration:5.3s;animation-delay:.8s}
+.rail-pulse.t2{animation-duration:6s;animation-delay:.3s}
+.rail-pulse.t3{animation-duration:6.5s;animation-delay:1.4s}
+.rail-mark{stroke:rgba(255,255,255,.55);stroke-width:1.5;stroke-linecap:round}
+.rail-jog{fill:rgba(255,255,255,.08)}
+.rail-joint{fill:rgba(255,255,255,.08);r:2.5;transition:fill .35s ease,r .35s ease}
+.rail-chapter.is-hot .rail-joint{fill:rgba(255,255,255,.58);r:3.2}
+html[data-theme="light"] .rail-base,html[data-theme="light"] .rail-bridge,html[data-theme="light"] .rail-hot{stroke:rgba(15,23,42,.09)}
+html[data-theme="light"] .rail-chapter.is-hot .rail-hot{stroke:rgba(15,23,42,.45)}
+html[data-theme="light"] .rail-pulse,html[data-theme="light"] .rail-mark{stroke:rgba(15,23,42,.38)}
+html[data-theme="light"] .rail-jog,html[data-theme="light"] .rail-joint{fill:rgba(15,23,42,.09)}
+html[data-theme="light"] .rail-chapter.is-hot .rail-joint{fill:rgba(15,23,42,.45)}
+@keyframes rail-fall{from{stroke-dashoffset:0}to{stroke-dashoffset:-936}}
+main,footer,.page-shell{position:relative;z-index:2}
 .page-shell{width:100%;max-width:1120px;margin-inline:auto;padding-inline:clamp(20px,4vw,36px)}
 .fade{transition:opacity .16s ease,filter .16s ease}
 .fade.is-out{opacity:0;filter:blur(4px)}
@@ -203,35 +232,8 @@ html[data-theme="light"] .lang i{background:#fff;box-shadow:inset 0 1.5px 0 #FFF
 }
 .lang button[aria-pressed="true"]{color:var(--ink)}
 
-.hero{position:relative;overflow:hidden;padding:7rem 0 4rem}
-.hero-traces{
-  position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  pointer-events:none;
-  z-index:0;
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 3%,#000 97%,transparent 100%),linear-gradient(to bottom,#000 0%,#000 74%,transparent 100%);
-  mask-image:linear-gradient(to right,transparent 0%,#000 3%,#000 97%,transparent 100%),linear-gradient(to bottom,#000 0%,#000 74%,transparent 100%);
-  -webkit-mask-composite:source-in;
-  mask-composite:intersect;
-}
-.hero>.page-shell{position:relative;z-index:1}
-.hero-traces .trace{fill:none;stroke:rgba(255,255,255,.11);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
-.hero-traces .pulse{stroke:rgba(255,255,255,.72);stroke-width:1.8;stroke-dasharray:14 106;stroke-dashoffset:12;animation:fiber-run linear infinite}
-.hero-traces .trail{stroke:rgba(255,255,255,.72);stroke-width:1.8;stroke-dasharray:26 94;stroke-dashoffset:0;opacity:.25;animation:fiber-trail linear infinite}
-.hero-traces .pulse-a,.hero-traces .trail-a{animation-duration:1.8s;animation-delay:0s}
-.hero-traces .pulse-b,.hero-traces .trail-b{animation-duration:2.1s;animation-delay:.35s}
-.hero-traces .pulse-c,.hero-traces .trail-c{animation-duration:2.35s;animation-delay:.8s}
-.hero-traces .pulse-d,.hero-traces .trail-d{animation-duration:2.55s;animation-delay:.15s}
-.hero-traces .pulse-e,.hero-traces .trail-e{animation-duration:2.75s;animation-delay:.95s}
-.hero-traces .pulse-f,.hero-traces .trail-f{animation-duration:2.9s;animation-delay:.55s}
-.hero-traces .node{fill:rgba(255,255,255,.55)}
-html[data-theme="light"] .hero-traces .trace{stroke:rgba(15,23,42,.12)}
-html[data-theme="light"] .hero-traces .pulse,html[data-theme="light"] .hero-traces .trail{stroke:rgba(15,23,42,.52)}
-html[data-theme="light"] .hero-traces .node{fill:rgba(15,23,42,.45)}
-@keyframes fiber-run{from{stroke-dashoffset:12}to{stroke-dashoffset:-110}}
-@keyframes fiber-trail{from{stroke-dashoffset:0}to{stroke-dashoffset:-122}}
+.hero{padding:7rem 0 4rem}
+#routes,#quiet,#price{margin-top:72px}
 .reveal{opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity .58s cubic-bezier(.16,1,.3,1),transform .58s cubic-bezier(.16,1,.3,1),filter .58s cubic-bezier(.16,1,.3,1)}
 .reveal.is-in{opacity:1;transform:translateY(0);filter:blur(0)}
 .reveal.d1{transition-delay:70ms}
@@ -546,15 +548,15 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
   .tools .header-download{display:none}
   .actions .btn{width:100%}
 }
-@media(max-width:639px){
-  .hero-traces .trace-wide{display:none}
+@media(max-width:1279px){
+  .page-rails{display:none}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .fade.is-out{opacity:1;filter:none}
   .slab{transform:none}
-  .hero-traces .pulse,.hero-traces .trail{stroke:transparent}
+  .rail-pulse{stroke:transparent!important}
   .reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
 }
 </style>
@@ -568,6 +570,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
   <rect width="100%" height="100%" filter="url(#grain)"></rect>
 </svg>
 <div class="page">
+  <div class="page-rails" aria-hidden="true"><svg id="pageRailsSvg"></svg></div>
   <header class="top">
     <div class="page-shell bar">
       <a class="brand" href="#top">
@@ -597,32 +600,6 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
 
   <main id="top">
     <section class="hero">
-      <svg class="hero-traces" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path class="trace" d="M200 90C340 100 450 140 470 230C486 310 340 350 230 420"/>
-        <path class="trace trail trail-a" pathLength="100" d="M200 90C340 100 450 140 470 230C486 310 340 350 230 420"/>
-        <path class="trace pulse pulse-a" pathLength="100" d="M200 90C340 100 450 140 470 230C486 310 340 350 230 420"/>
-        <path class="trace" d="M190 400C300 450 450 490 460 580C470 670 320 720 220 790"/>
-        <path class="trace trail trail-b" pathLength="100" d="M190 400C300 450 450 490 460 580C470 670 320 720 220 790"/>
-        <path class="trace pulse pulse-b" pathLength="100" d="M190 400C300 450 450 490 460 580C470 670 320 720 220 790"/>
-        <path class="trace trace-wide" d="M220 250C360 270 470 300 430 390C390 480 250 500 200 590"/>
-        <path class="trace trace-wide trail trail-c" pathLength="100" d="M220 250C360 270 470 300 430 390C390 480 250 500 200 590"/>
-        <path class="trace trace-wide pulse pulse-c" pathLength="100" d="M220 250C360 270 470 300 430 390C390 480 250 500 200 590"/>
-        <path class="trace" d="M1240 80C1120 100 1000 140 980 240C960 330 1100 370 1220 450"/>
-        <path class="trace trail trail-d" pathLength="100" d="M1240 80C1120 100 1000 140 980 240C960 330 1100 370 1220 450"/>
-        <path class="trace pulse pulse-d" pathLength="100" d="M1240 80C1120 100 1000 140 980 240C960 330 1100 370 1220 450"/>
-        <path class="trace trace-wide" d="M1250 420C1140 470 1010 510 1000 600C990 690 1140 730 1230 800"/>
-        <path class="trace trace-wide trail trail-e" pathLength="100" d="M1250 420C1140 470 1010 510 1000 600C990 690 1140 730 1230 800"/>
-        <path class="trace trace-wide pulse pulse-e" pathLength="100" d="M1250 420C1140 470 1010 510 1000 600C990 690 1140 730 1230 800"/>
-        <path class="trace trace-wide" d="M1180 160C1080 210 990 270 1040 360C1090 450 1200 480 1260 570"/>
-        <path class="trace trace-wide trail trail-f" pathLength="100" d="M1180 160C1080 210 990 270 1040 360C1090 450 1200 480 1260 570"/>
-        <path class="trace trace-wide pulse pulse-f" pathLength="100" d="M1180 160C1080 210 990 270 1040 360C1090 450 1200 480 1260 570"/>
-        <circle class="node" cx="470" cy="230" r="2.2"/>
-        <circle class="node" cx="460" cy="580" r="2.2"/>
-        <circle class="node trace-wide" cx="430" cy="390" r="2.2"/>
-        <circle class="node" cx="980" cy="240" r="2.2"/>
-        <circle class="node trace-wide" cx="1000" cy="600" r="2.2"/>
-        <circle class="node trace-wide" cx="1040" cy="360" r="2.2"/>
-      </svg>
       <div class="page-shell">
         <h1 class="fade" data-ru-html="Сеть, как надо. <em>Без лишнего шума.</em>" data-en-html="The network, kept quiet. <em>Nothing in the way.</em>">Сеть, как надо. <em>Без лишнего шума.</em></h1>
         <p class="lede fade" data-ru="Windows 10/11 x64. Tauri и Rust. Ядра sing-box и xray." data-en="Windows 10/11 x64. Tauri and Rust. sing-box and xray cores.">Windows 10/11 x64. Tauri и Rust. Ядра sing-box и xray.</p>
@@ -924,6 +901,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
     paintImport();
     paintQuiet();
     moveLang();
+    scheduleRails();
   }
 
   function setLang(next){
@@ -1116,6 +1094,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
         else item.removeAttribute("aria-current");
       });
       q("#faqCount").textContent = String(index + 1).padStart(2, "0") + " / 05";
+      scheduleRails();
     });
   });
 
@@ -1206,20 +1185,6 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
     playSnow();
   }
 
-  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    var downloadBtn = q(".hero .btn-primary");
-    if (downloadBtn) {
-      function setPulseRate(rate){
-        qa(".hero-traces .pulse, .hero-traces .trail").forEach(function(path){
-          if (!path.getAnimations) return;
-          path.getAnimations().forEach(function(anim){ anim.playbackRate = rate; });
-        });
-      }
-      downloadBtn.addEventListener("mouseenter", function(){ setPulseRate(1.7); });
-      downloadBtn.addEventListener("mouseleave", function(){ setPulseRate(1); });
-    }
-  }
-
   if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
     qa(".chapter, .finale").forEach(function(section){
       var pick = section.classList.contains("finale") ? "h2, p, .btn" : ".kicker, h2, .copy > p, .bands, .sandbox, .stage-route, .stand, .price, .q.on, .q-list, .count";
@@ -1248,6 +1213,269 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
     }, { threshold: 0.14, rootMargin: "0px 0px -8% 0px" });
     qa(".reveal").forEach(function(node){ revealObserver.observe(node); });
   }
+
+  var railFrame = 0;
+  var railScroll = 0;
+  var railModel = null;
+  var railNS = "http://www.w3.org/2000/svg";
+
+  function railFmt(n){
+    return (Math.round(n * 10) / 10).toFixed(1);
+  }
+
+  function railNode(name, attrs){
+    var node = document.createElementNS(railNS, name);
+    Object.keys(attrs).forEach(function(key){ node.setAttribute(key, attrs[key]); });
+    return node;
+  }
+
+  function railShiftX(x, y0, y1, jogs, y){
+    var cx = x;
+    jogs.forEach(function(jog){
+      if (jog.y < y0 + 13 || jog.y > y1 - 13) return;
+      if (y >= jog.y + 12) cx += jog.dx;
+    });
+    return cx;
+  }
+
+  function railTrace(x, y0, y1, jogs){
+    var parts = ["M " + railFmt(x) + " " + railFmt(y0)];
+    var cx = x;
+    var cursor = y0;
+    jogs.forEach(function(jog){
+      if (jog.y < y0 + 13 || jog.y > y1 - 13) return;
+      var dir = jog.dx >= 0 ? 1 : -1;
+      var rx = Math.min(12, Math.abs(jog.dx) / 2);
+      var ry = 12;
+      if (jog.y - ry <= cursor + 1) return;
+      var sweepIn = dir > 0 ? 1 : 0;
+      var sweepOut = dir > 0 ? 0 : 1;
+      parts.push("L " + railFmt(cx) + " " + railFmt(jog.y - ry));
+      parts.push("A " + railFmt(rx) + " " + ry + " 0 0 " + sweepIn + " " + railFmt(cx + dir * rx) + " " + railFmt(jog.y));
+      parts.push("L " + railFmt(cx + jog.dx - dir * rx) + " " + railFmt(jog.y));
+      parts.push("A " + railFmt(rx) + " " + ry + " 0 0 " + sweepOut + " " + railFmt(cx + jog.dx) + " " + railFmt(jog.y + ry));
+      cx += jog.dx;
+      cursor = jog.y + ry;
+    });
+    parts.push("L " + railFmt(cx) + " " + railFmt(y1));
+    return parts.join(" ");
+  }
+
+  function railJogs(height, bridges){
+    var jogs = [];
+    var y = 680;
+    var index = 0;
+    while (y < height - 180) {
+      var blocked = bridges.some(function(bridge){ return Math.abs(bridge - y) < 110; });
+      if (!blocked) {
+        var mag = [16, 19, 22][index % 3];
+        jogs.push({ y: y, dx: (index % 2 === 0 ? 1 : -1) * mag });
+        index += 1;
+      }
+      y += 550 + ((y * 17) % 201);
+    }
+    return jogs;
+  }
+
+  function layoutRails(){
+    var page = q(".page");
+    var rails = q(".page-rails");
+    var svg = q("#pageRailsSvg");
+    var shell = q(".page-shell");
+    if (!page || !rails || !svg || !shell) return;
+    if (window.innerWidth < 1280) {
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      railModel = null;
+      return;
+    }
+    var pageRect = page.getBoundingClientRect();
+    var pageTop = pageRect.top + window.scrollY;
+    var pageLeft = pageRect.left;
+    var height = page.offsetHeight;
+    var pairs = [
+      [q(".hero"), q("#routes")],
+      [q("#import"), q("#quiet")],
+      [q("#themes"), q("#price")]
+    ];
+    var grew = false;
+    pairs.forEach(function(pair){
+      if (!pair[0] || !pair[1] || pair[1].dataset.railOpen === "1") return;
+      var gap = pair[1].getBoundingClientRect().top - pair[0].getBoundingClientRect().bottom;
+      if (gap < 56) {
+        pair[1].dataset.railOpen = "1";
+        pair[1].style.marginTop = "96px";
+        grew = true;
+      }
+    });
+    if (grew) {
+      scheduleRails();
+      return;
+    }
+    var bridges = [];
+    pairs.forEach(function(pair){
+      if (!pair[0] || !pair[1]) return;
+      var a = pair[0].getBoundingClientRect();
+      var b = pair[1].getBoundingClientRect();
+      var gap = b.top - a.bottom;
+      if (gap < 56) return;
+      bridges.push((a.bottom + b.top) / 2 + window.scrollY - pageTop);
+    });
+    var shellRect = shell.getBoundingClientRect();
+    var left0 = shellRect.left - pageLeft - 30;
+    var right0 = shellRect.right - pageLeft + 30;
+    var left = [left0, left0 - 14, left0 - 28];
+    var right = [right0, right0 + 14, right0 + 28];
+    var width = page.offsetWidth;
+    var cum = 0;
+    var jogs = railJogs(height, bridges).map(function(jog){
+      var dx = jog.dx;
+      if (left[2] + cum + dx < 8) dx = 8 - left[2] - cum;
+      if (right[2] + cum + dx > width - 8) dx = width - 8 - right[2] - cum;
+      if (Math.abs(dx) < 14) return null;
+      cum += dx;
+      return { y: jog.y, dx: dx };
+    }).filter(Boolean);
+    var y0 = 0;
+    var y1 = height;
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    svg.setAttribute("viewBox", "0 0 " + Math.round(page.offsetWidth) + " " + Math.round(height));
+    svg.setAttribute("preserveAspectRatio", "none");
+    function addTrack(x){
+      svg.appendChild(railNode("path", { class: "rail-base", d: railTrace(x, y0, y1, jogs) }));
+      jogs.forEach(function(jog){
+        if (jog.y < y0 + 13 || jog.y > y1 - 13) return;
+        svg.appendChild(railNode("circle", {
+          class: "rail-jog",
+          cx: railFmt(railShiftX(x, y0, y1, jogs, jog.y - 1) + jog.dx / 2),
+          cy: railFmt(jog.y),
+          r: "2"
+        }));
+      });
+    }
+    left.forEach(addTrack);
+    right.forEach(addTrack);
+    bridges.forEach(function(by){
+      var x1 = railShiftX(left[1], y0, y1, jogs, by);
+      var x2 = railShiftX(right[1], y0, y1, jogs, by);
+      var dir = x2 >= x1 ? 1 : -1;
+      var sweep = dir > 0 ? 1 : 0;
+      var radius = 14;
+      if (Math.abs(x2 - x1) < radius * 2 + 8) return;
+      svg.appendChild(railNode("path", {
+        class: "rail-bridge",
+        d: [
+          "M " + railFmt(x1) + " " + railFmt(by - radius),
+          "A " + radius + " " + radius + " 0 0 " + sweep + " " + railFmt(x1 + dir * radius) + " " + railFmt(by),
+          "L " + railFmt(x2 - dir * radius) + " " + railFmt(by),
+          "A " + radius + " " + radius + " 0 0 " + sweep + " " + railFmt(x2) + " " + railFmt(by + radius)
+        ].join(" ")
+      }));
+    });
+    [left[0], left[1], right[0], right[1]].forEach(function(x, index){
+      svg.appendChild(railNode("path", {
+        class: "rail-pulse t" + index,
+        pathLength: "936",
+        d: railTrace(x, y0, y1, jogs)
+      }));
+    });
+    [left[2], right[2]].forEach(function(x){
+      svg.appendChild(railNode("line", {
+        class: "rail-mark",
+        x1: railFmt(x),
+        x2: railFmt(x),
+        y1: "0",
+        y2: "32"
+      }));
+    });
+    ["routes", "import", "quiet", "themes", "price", "faq"].forEach(function(id){
+      var section = document.getElementById(id);
+      if (!section || !section.classList.contains("chapter")) return;
+      var kicker = section.querySelector(".kicker");
+      if (!kicker) return;
+      var box = section.getBoundingClientRect();
+      var top = box.top + window.scrollY - pageTop;
+      var bottom = box.bottom + window.scrollY - pageTop;
+      var kickerBox = kicker.getBoundingClientRect();
+      var ky = kickerBox.top + kickerBox.height / 2 + window.scrollY - pageTop;
+      var railX = railShiftX(left[0], y0, y1, jogs, ky);
+      var room = (kickerBox.left - pageLeft - 12) - railX;
+      var len = room >= 18 ? Math.min(26, Math.max(18, Math.min(22, room))) : Math.max(0, room);
+      var group = railNode("g", { class: "rail-chapter", "data-chapter": id });
+      var segX = railShiftX(left[0], y0, y1, jogs, top);
+      group.appendChild(railNode("path", { class: "rail-hot", d: railTrace(segX, top, bottom, jogs) }));
+      if (len > 0) {
+        group.appendChild(railNode("path", {
+          class: "rail-hot",
+          d: "M " + railFmt(railX) + " " + railFmt(ky) + " H " + railFmt(railX + len)
+        }));
+        group.appendChild(railNode("circle", {
+          class: "rail-joint",
+          cx: railFmt(railX + len),
+          cy: railFmt(ky),
+          r: "2.5"
+        }));
+      }
+      svg.appendChild(group);
+    });
+    railModel = { height: height, y0: y0, y1: y1, outers: [left[2], right[2]], jogs: jogs };
+    updateRailScroll();
+  }
+
+  function updateRailScroll(){
+    if (!railModel || window.innerWidth < 1280) return;
+    var maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+    var progress = maxScroll > 0 ? window.scrollY / maxScroll : 0;
+    var y = railModel.y0 + progress * (railModel.y1 - railModel.y0);
+    var marks = qa(".rail-mark");
+    railModel.outers.forEach(function(x, index){
+      var mark = marks[index];
+      if (!mark) return;
+      var at = railShiftX(x, railModel.y0, railModel.y1, railModel.jogs, y);
+      var y1 = Math.max(railModel.y0, y - 16);
+      var y2 = Math.min(railModel.y1, y + 16);
+      mark.setAttribute("x1", railFmt(at));
+      mark.setAttribute("x2", railFmt(at));
+      mark.setAttribute("y1", railFmt(y1));
+      mark.setAttribute("y2", railFmt(y2));
+    });
+    var aim = window.innerHeight * 0.35;
+    var bestId = "";
+    var best = Infinity;
+    qa(".chapter").forEach(function(section){
+      var head = section.querySelector("h2");
+      if (!head) return;
+      var dist = Math.abs(head.getBoundingClientRect().top - aim);
+      if (dist < best) {
+        best = dist;
+        bestId = section.id;
+      }
+    });
+    qa(".rail-chapter").forEach(function(node){
+      node.classList.toggle("is-hot", node.getAttribute("data-chapter") === bestId);
+    });
+  }
+
+  function scheduleRails(){
+    if (railFrame) return;
+    railFrame = requestAnimationFrame(function(){
+      railFrame = 0;
+      layoutRails();
+    });
+  }
+
+  window.addEventListener("resize", scheduleRails, { passive: true });
+  window.addEventListener("scroll", function(){
+    if (railScroll) return;
+    railScroll = requestAnimationFrame(function(){
+      railScroll = 0;
+      updateRailScroll();
+    });
+  }, { passive: true });
+  if ("ResizeObserver" in window) {
+    var railMain = q("main");
+    if (railMain) new ResizeObserver(scheduleRails).observe(railMain);
+  }
+  scheduleRails();
 })();
 </script>
 </body>
