@@ -211,25 +211,31 @@ html[data-theme="light"] .lang i{background:#fff;box-shadow:inset 0 1.5px 0 #FFF
   height:100%;
   pointer-events:none;
   z-index:0;
-  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 62%,transparent 100%);
-  mask-image:linear-gradient(to right,transparent 0%,#000 10%,#000 90%,transparent 100%),linear-gradient(to bottom,transparent 0%,#000 12%,#000 62%,transparent 100%);
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 3%,#000 97%,transparent 100%),linear-gradient(to bottom,#000 0%,#000 74%,transparent 100%);
+  mask-image:linear-gradient(to right,transparent 0%,#000 3%,#000 97%,transparent 100%),linear-gradient(to bottom,#000 0%,#000 74%,transparent 100%);
   -webkit-mask-composite:source-in;
   mask-composite:intersect;
 }
 .hero>.page-shell{position:relative;z-index:1}
-.hero-traces .trace{fill:none;stroke:rgba(255,255,255,.065);stroke-width:1;stroke-linecap:round;vector-effect:non-scaling-stroke}
-.hero-traces .pulse{stroke:rgba(255,255,255,.42);stroke-dasharray:10 110;stroke-dashoffset:12;animation:fiber-run linear infinite}
-.hero-traces .pulse-a{animation-duration:4.8s;animation-delay:0s}
-.hero-traces .pulse-b{animation-duration:5.6s;animation-delay:1.6s}
-.hero-traces .pulse-c{animation-duration:6.4s;animation-delay:3.2s}
-.hero-traces .pulse-d{animation-duration:7s;animation-delay:.8s}
-.hero-traces .pulse-e{animation-duration:7.4s;animation-delay:2.4s}
-.hero-traces .pulse-f{animation-duration:5.2s;animation-delay:4s}
-.hero-traces .node{fill:rgba(255,255,255,.2)}
-html[data-theme="light"] .hero-traces .trace{stroke:rgba(15,23,42,.075)}
-html[data-theme="light"] .hero-traces .pulse{stroke:rgba(15,23,42,.28)}
-html[data-theme="light"] .hero-traces .node{fill:rgba(15,23,42,.2)}
+.hero-traces .trace{fill:none;stroke:rgba(255,255,255,.11);stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.hero-traces .pulse{stroke:rgba(255,255,255,.72);stroke-width:1.8;stroke-dasharray:14 106;stroke-dashoffset:12;animation:fiber-run linear infinite}
+.hero-traces .trail{stroke:rgba(255,255,255,.72);stroke-width:1.8;stroke-dasharray:26 94;stroke-dashoffset:0;opacity:.25;animation:fiber-trail linear infinite}
+.hero-traces .pulse-a,.hero-traces .trail-a{animation-duration:1.8s;animation-delay:0s}
+.hero-traces .pulse-b,.hero-traces .trail-b{animation-duration:2.1s;animation-delay:.35s}
+.hero-traces .pulse-c,.hero-traces .trail-c{animation-duration:2.35s;animation-delay:.8s}
+.hero-traces .pulse-d,.hero-traces .trail-d{animation-duration:2.55s;animation-delay:.15s}
+.hero-traces .pulse-e,.hero-traces .trail-e{animation-duration:2.75s;animation-delay:.95s}
+.hero-traces .pulse-f,.hero-traces .trail-f{animation-duration:2.9s;animation-delay:.55s}
+.hero-traces .node{fill:rgba(255,255,255,.55)}
+html[data-theme="light"] .hero-traces .trace{stroke:rgba(15,23,42,.12)}
+html[data-theme="light"] .hero-traces .pulse,html[data-theme="light"] .hero-traces .trail{stroke:rgba(15,23,42,.52)}
+html[data-theme="light"] .hero-traces .node{fill:rgba(15,23,42,.45)}
 @keyframes fiber-run{from{stroke-dashoffset:12}to{stroke-dashoffset:-110}}
+@keyframes fiber-trail{from{stroke-dashoffset:0}to{stroke-dashoffset:-122}}
+.reveal{opacity:0;transform:translateY(14px);filter:blur(4px);transition:opacity .58s cubic-bezier(.16,1,.3,1),transform .58s cubic-bezier(.16,1,.3,1),filter .58s cubic-bezier(.16,1,.3,1)}
+.reveal.is-in{opacity:1;transform:translateY(0);filter:blur(0)}
+.reveal.d1{transition-delay:70ms}
+.reveal.d2{transition-delay:140ms}
 .hero h1{max-width:14em;font-size:clamp(48px,7vw,84px)}
 .hero h1 em,.chapter h2 em,.finale h2 em{display:block;font-style:italic;font-weight:600;padding-inline-end:.06em}
 .support h3 em{display:block;font-style:normal;font-weight:600}
@@ -238,6 +244,7 @@ html[data-theme="light"] .hero-traces .node{fill:rgba(15,23,42,.2)}
   margin-top:18px;
   color:var(--muted);
   font-size:18px;
+  font-style:normal;
 }
 .actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
 .facts{
@@ -547,7 +554,8 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
   *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
   .fade.is-out{opacity:1;filter:none}
   .slab{transform:none}
-  .hero-traces .pulse{stroke:transparent}
+  .hero-traces .pulse,.hero-traces .trail{stroke:transparent}
+  .reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
 }
 </style>
 </head>
@@ -590,24 +598,30 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
   <main id="top">
     <section class="hero">
       <svg class="hero-traces" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <path class="trace" d="M48 24C48 180 156 240 72 520"/>
-        <path class="trace pulse pulse-a" pathLength="100" d="M48 24C48 180 156 240 72 520"/>
-        <path class="trace" d="M12 140C96 220 8 400 64 760"/>
-        <path class="trace pulse pulse-b" pathLength="100" d="M12 140C96 220 8 400 64 760"/>
-        <path class="trace trace-wide" d="M170 0C170 160 40 300 148 470"/>
-        <path class="trace trace-wide pulse pulse-c" pathLength="100" d="M170 0C170 160 40 300 148 470"/>
-        <path class="trace" d="M1392 36C1392 190 1284 260 1368 540"/>
-        <path class="trace pulse pulse-d" pathLength="100" d="M1392 36C1392 190 1284 260 1368 540"/>
-        <path class="trace trace-wide" d="M1428 160C1344 250 1432 430 1376 780"/>
-        <path class="trace trace-wide pulse pulse-e" pathLength="100" d="M1428 160C1344 250 1432 430 1376 780"/>
-        <path class="trace trace-wide" d="M1270 12C1270 180 1400 320 1292 500"/>
-        <path class="trace trace-wide pulse pulse-f" pathLength="100" d="M1270 12C1270 180 1400 320 1292 500"/>
-        <circle class="node" cx="72" cy="520" r="2"/>
-        <circle class="node" cx="64" cy="760" r="2"/>
-        <circle class="node trace-wide" cx="148" cy="470" r="2"/>
-        <circle class="node" cx="1368" cy="540" r="2"/>
-        <circle class="node trace-wide" cx="1376" cy="780" r="2"/>
-        <circle class="node trace-wide" cx="1292" cy="500" r="2"/>
+        <path class="trace" d="M200 90C340 100 450 140 470 230C486 310 340 350 230 420"/>
+        <path class="trace trail trail-a" pathLength="100" d="M200 90C340 100 450 140 470 230C486 310 340 350 230 420"/>
+        <path class="trace pulse pulse-a" pathLength="100" d="M200 90C340 100 450 140 470 230C486 310 340 350 230 420"/>
+        <path class="trace" d="M190 400C300 450 450 490 460 580C470 670 320 720 220 790"/>
+        <path class="trace trail trail-b" pathLength="100" d="M190 400C300 450 450 490 460 580C470 670 320 720 220 790"/>
+        <path class="trace pulse pulse-b" pathLength="100" d="M190 400C300 450 450 490 460 580C470 670 320 720 220 790"/>
+        <path class="trace trace-wide" d="M220 250C360 270 470 300 430 390C390 480 250 500 200 590"/>
+        <path class="trace trace-wide trail trail-c" pathLength="100" d="M220 250C360 270 470 300 430 390C390 480 250 500 200 590"/>
+        <path class="trace trace-wide pulse pulse-c" pathLength="100" d="M220 250C360 270 470 300 430 390C390 480 250 500 200 590"/>
+        <path class="trace" d="M1240 80C1120 100 1000 140 980 240C960 330 1100 370 1220 450"/>
+        <path class="trace trail trail-d" pathLength="100" d="M1240 80C1120 100 1000 140 980 240C960 330 1100 370 1220 450"/>
+        <path class="trace pulse pulse-d" pathLength="100" d="M1240 80C1120 100 1000 140 980 240C960 330 1100 370 1220 450"/>
+        <path class="trace trace-wide" d="M1250 420C1140 470 1010 510 1000 600C990 690 1140 730 1230 800"/>
+        <path class="trace trace-wide trail trail-e" pathLength="100" d="M1250 420C1140 470 1010 510 1000 600C990 690 1140 730 1230 800"/>
+        <path class="trace trace-wide pulse pulse-e" pathLength="100" d="M1250 420C1140 470 1010 510 1000 600C990 690 1140 730 1230 800"/>
+        <path class="trace trace-wide" d="M1180 160C1080 210 990 270 1040 360C1090 450 1200 480 1260 570"/>
+        <path class="trace trace-wide trail trail-f" pathLength="100" d="M1180 160C1080 210 990 270 1040 360C1090 450 1200 480 1260 570"/>
+        <path class="trace trace-wide pulse pulse-f" pathLength="100" d="M1180 160C1080 210 990 270 1040 360C1090 450 1200 480 1260 570"/>
+        <circle class="node" cx="470" cy="230" r="2.2"/>
+        <circle class="node" cx="460" cy="580" r="2.2"/>
+        <circle class="node trace-wide" cx="430" cy="390" r="2.2"/>
+        <circle class="node" cx="980" cy="240" r="2.2"/>
+        <circle class="node trace-wide" cx="1000" cy="600" r="2.2"/>
+        <circle class="node trace-wide" cx="1040" cy="360" r="2.2"/>
       </svg>
       <div class="page-shell">
         <h1 class="fade" data-ru-html="Сеть, как надо. <em>Без лишнего шума.</em>" data-en-html="The network, kept quiet. <em>Nothing in the way.</em>">Сеть, как надо. <em>Без лишнего шума.</em></h1>
@@ -688,7 +702,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
         <div class="copy">
           <div class="kicker">02 / <span class="fade" data-ru="Импорт" data-en="Import">Импорт</span></div>
           <h2 class="fade" data-ru-html="Вставил ссылку. <em>Остальное само.</em>" data-en-html="Paste a link. <em>The rest follows.</em>">Вставил ссылку. <em>Остальное само.</em></h2>
-          <p class="fade" data-ru="Обёртки других клиентов раскрываются до обычной подписки или ключа. fluxtun://crypt/ остаётся AES-256-GCM: адрес не показывается. Закрытый happ://crypt3 сюда не входит." data-en="Wrappers from other clients open into a normal subscription or key. fluxtun://crypt/ stays AES-256-GCM, so the address is not shown. Closed happ://crypt3 is not opened.">Обёртки других клиентов раскрываются до обычной подписки или ключа. fluxtun://crypt/ остаётся AES-256-GCM: адрес не показывается. Закрытый happ://crypt3 сюда не входит.</p>
+          <p class="fade" data-ru="Подписки и ключи, включая обёртки других клиентов. fluxtun://crypt/ хранится как AES-256-GCM." data-en="Subscriptions and keys, including wrappers from other clients. fluxtun://crypt/ is stored as AES-256-GCM.">Подписки и ключи, включая обёртки других клиентов. fluxtun://crypt/ хранится как AES-256-GCM.</p>
         </div>
         <div class="sandbox">
           <div class="chips" id="chips">
@@ -739,7 +753,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
         <div class="copy">
           <div class="kicker">04 / <span class="fade" data-ru="Темы" data-en="Themes">Темы</span></div>
           <h2 class="fade" data-ru-html="Твой клиент. <em>Твои оттенки.</em>" data-en-html="Your client. <em>Your tones.</em>">Твой клиент. <em>Твои оттенки.</em></h2>
-          <p class="fade" data-ru="Тёмная, светлая и Monochrome. Зимнего режима нет." data-en="Dark, light and Monochrome. There is no winter mode.">Тёмная, светлая и Monochrome. Зимнего режима нет.</p>
+          <p class="fade" data-ru="Тёмная, светлая и Monochrome." data-en="Dark, light and Monochrome.">Тёмная, светлая и Monochrome.</p>
           <div class="themes" id="themeTabs" role="tablist">
             <button type="button" role="tab" aria-selected="true" data-shot="dark" data-ru="Тёмная" data-en="Dark">Тёмная</button>
             <button type="button" role="tab" aria-selected="false" data-shot="light" data-ru="Светлая" data-en="Light">Светлая</button>
@@ -759,7 +773,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
     <section class="chapter" id="price">
       <div class="page-shell">
         <div class="kicker">05 / <span class="fade" data-ru="Цена" data-en="Price">Цена</span></div>
-        <h2 class="fade" data-ru-html="Бесплатно. <em>Без подвоха.</em>" data-en-html="Free. <em>No catch.</em>">Бесплатно. <em>Без подвоха.</em></h2>
+        <h2 class="fade" data-ru-html="Бесплатно. <em>Весь клиент.</em>" data-en-html="Free. <em>The whole client.</em>">Бесплатно. <em>Весь клиент.</em></h2>
         <div class="price">
           <div class="receipt" aria-label="0&nbsp;₽">
             <div class="row"><span class="fade" data-ru="sing-box и xray" data-en="sing-box and xray">sing-box и xray</span><b class="num" data-ru="0&nbsp;₽" data-en="$0">0&nbsp;₽</b></div>
@@ -771,8 +785,8 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
             <div class="row total"><span class="fade" data-ru="Итого" data-en="Total">Итого</span><b class="num" data-ru="0&nbsp;₽" data-en="$0">0&nbsp;₽</b></div>
           </div>
           <div class="support">
-            <h3 class="fade" data-ru-html="Поддержать. <em>Если хотите.</em>" data-en-html="Support it. <em>If you want.</em>">Поддержать. <em>Если хотите.</em></h3>
-            <p class="fade" data-ru="Проект остаётся бесплатным. Boosty просто помогает ему жить." data-en="The project stays free. Boosty just helps it continue.">Проект остаётся бесплатным. Boosty просто помогает ему жить.</p>
+            <h3 class="fade" data-ru-html="Поддержать. <em>Разработку.</em>" data-en-html="Support. <em>Development.</em>">Поддержать. <em>Разработку.</em></h3>
+            <p class="fade" data-ru="Boosty поддерживает разработку." data-en="Boosty supports development.">Boosty поддерживает разработку.</p>
             <a class="btn glass-pill" href="https://boosty.to/sphyx" target="_blank" rel="noopener noreferrer">Boosty</a>
           </div>
         </div>
@@ -798,8 +812,8 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
             <p class="fade" data-ru="System Proxy ведёт программы, которые читают системный прокси. TUN создаёт виртуальный адаптер и может провести весь трафик, включая игры." data-en="System Proxy routes applications that read the system proxy. TUN creates a virtual adapter and can carry all traffic, including games.">System Proxy ведёт программы, которые читают системный прокси. TUN создаёт виртуальный адаптер и может провести весь трафик, включая игры.</p>
           </article>
           <article class="q">
-            <h3 class="fade" data-ru="Почему happ://crypt3 не открывается" data-en="Why happ://crypt3 does not open">Почему happ://crypt3 не открывается</h3>
-            <p class="fade" data-ru="Это закрытое шифрование Happ. FluxTun его не раскрывает. Нужна обычная подписка https:// или ключ vless:// из кабинета провайдера." data-en="It is Happ’s closed encryption. FluxTun does not open it. Use a normal https:// subscription or a vless:// key from your provider.">Это закрытое шифрование Happ. FluxTun его не раскрывает. Нужна обычная подписка https:// или ключ vless:// из кабинета провайдера.</p>
+            <h3 class="fade" data-ru="Формат happ://crypt3" data-en="The happ://crypt3 format">Формат happ://crypt3</h3>
+            <p class="fade" data-ru="Это формат Happ. FluxTun принимает подписку https:// или ключ vless://." data-en="This is Happ’s format. FluxTun takes an https:// subscription or a vless:// key.">Это формат Happ. FluxTun принимает подписку https:// или ключ vless://.</p>
           </article>
           <article class="q">
             <h3 class="fade" data-ru="Как работает автообновление" data-en="How auto-update works">Как работает автообновление</h3>
@@ -810,7 +824,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
           <button type="button" aria-current="true" data-ru="Открытый код и безопасность" data-en="Open source and safety">Открытый код и безопасность</button>
           <button type="button" data-ru="Windows 10 и 11" data-en="Windows 10 and 11">Windows 10 и 11</button>
           <button type="button" data-ru="Разница System Proxy и TUN" data-en="System Proxy versus TUN">Разница System Proxy и TUN</button>
-          <button type="button" data-ru="Почему happ://crypt3 не открывается" data-en="Why happ://crypt3 does not open">Почему happ://crypt3 не открывается</button>
+          <button type="button" data-ru="Формат happ://crypt3" data-en="The happ://crypt3 format">Формат happ://crypt3</button>
           <button type="button" data-ru="Как работает автообновление" data-en="How auto-update works">Как работает автообновление</button>
         </div>
       </div>
@@ -1009,8 +1023,8 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
       title = lang === "ru" ? "AES-256-GCM" : "AES-256-GCM";
       body = lang === "ru" ? "Исходный адрес скрыт. FluxTun откроет его локально." : "The original address stays hidden. FluxTun opens it locally.";
     } else if (importState.kind === "locked") {
-      title = lang === "ru" ? "Не открывается" : "Won’t open";
-      body = lang === "ru" ? "Закрытое шифрование Happ. Нужна обычная подписка https:// или ключ vless://." : "Happ’s closed encryption. Use a normal https:// subscription or a vless:// key.";
+      title = lang === "ru" ? "Другой формат" : "Different format";
+      body = lang === "ru" ? "happ://crypt3 — формат Happ. Подойдёт подписка https:// или ключ vless://." : "happ://crypt3 is Happ’s format. Use an https:// subscription or a vless:// key.";
     } else if (importState.kind === "open") {
       title = lang === "ru" ? "Распаковано" : "Unwrapped";
       link = importState.link || "";
@@ -1196,7 +1210,7 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
     var downloadBtn = q(".hero .btn-primary");
     if (downloadBtn) {
       function setPulseRate(rate){
-        qa(".hero-traces .pulse").forEach(function(path){
+        qa(".hero-traces .pulse, .hero-traces .trail").forEach(function(path){
           if (!path.getAnimations) return;
           path.getAnimations().forEach(function(anim){ anim.playbackRate = rate; });
         });
@@ -1204,6 +1218,35 @@ footer{padding:28px 0 48px;border-top:1px solid var(--line)}
       downloadBtn.addEventListener("mouseenter", function(){ setPulseRate(1.7); });
       downloadBtn.addEventListener("mouseleave", function(){ setPulseRate(1); });
     }
+  }
+
+  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    qa(".chapter, .finale").forEach(function(section){
+      var pick = section.classList.contains("finale") ? "h2, p, .btn" : ".kicker, h2, .copy > p, .bands, .sandbox, .stage-route, .stand, .price, .q.on, .q-list, .count";
+      var items = qa(pick, section);
+      items.forEach(function(node, index){
+        var step = Math.min(index, 2);
+        node.classList.add("reveal");
+        if (step === 1) node.classList.add("d1");
+        if (step === 2) node.classList.add("d2");
+      });
+    });
+    var revealObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (!entry.isIntersecting) return;
+        var node = entry.target;
+        node.classList.add("is-in");
+        revealObserver.unobserve(node);
+        node.addEventListener("transitionend", function onEnd(event){
+          if (event.target !== node || event.propertyName !== "transform") return;
+          node.style.transform = "none";
+          node.style.filter = "none";
+          node.classList.remove("reveal", "d1", "d2", "is-in");
+          node.removeEventListener("transitionend", onEnd);
+        });
+      });
+    }, { threshold: 0.14, rootMargin: "0px 0px -8% 0px" });
+    qa(".reveal").forEach(function(node){ revealObserver.observe(node); });
   }
 })();
 </script>
